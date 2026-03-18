@@ -25,9 +25,11 @@ app.use(limiter);
 
 // Middleware
 app.use(express.json());
+
+// Serve static files from dist directory
 app.use(express.static(path.join(__dirname, 'dist')));
 
-// Routes
+// API Routes
 app.get('/api/news', async (req, res) => {
   try {
     const { category = 'all', age = 10 } = req.query;
@@ -91,12 +93,18 @@ app.get('/api/categories', (req, res) => {
   });
 });
 
-// Serve the frontend
+// Serve the frontend for all other routes
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 Kids News App running on port ${PORT}`);
-  console.log(`📰 Fetching kid-friendly news...`);
-});
+// Export for Vercel
+module.exports = app;
+
+// Only start server if not in Vercel environment
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Kids News App running on port ${PORT}`);
+    console.log(`📰 Fetching kid-friendly news...`);
+  });
+}

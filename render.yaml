@@ -1,0 +1,36 @@
+services:
+  # Web Service
+  - type: web
+    name: kids-news-app
+    env: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/categories
+    healthCheckTimeout: 100
+    autoDeploy: true
+    
+    # Environment Variables
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: OPENAI_API_KEY
+        sync: false
+        
+    # Build Configuration
+    buildFilter:
+      paths:
+        - src/**
+        - services/**
+        - package.json
+        - webpack.config.js
+        - server.js
+        
+    # Instance Configuration
+    instanceCount: 1
+    disk:
+      name: kids-news-disk
+      mountPath: /opt/render/project/dist
+      sizeGB: 1

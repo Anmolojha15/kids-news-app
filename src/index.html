@@ -274,6 +274,416 @@
         </div>
     </div>
     
-    <script src="bundle.js"></script>
+    <script>
+        // Sample data for static deployment
+        const sampleNews = {
+            technology: [
+                {
+                    title: "Amazing New Robot Helps Clean Ocean Plastic",
+                    description: "Scientists invented a special robot that can swim in the ocean and collect plastic trash to help protect sea animals.",
+                    funFact: "Did you know? This robot can collect up to 100 pounds of plastic per day!",
+                    source: "Science News",
+                    category: "technology"
+                },
+                {
+                    title: "Kids Create App to Help with Homework",
+                    description: "A group of 10-year-olds created a mobile app that helps students with math homework using fun games.",
+                    funFact: "Did you know? The app has been downloaded over 10,000 times!",
+                    source: "Tech Kids",
+                    category: "technology"
+                }
+            ],
+            animals: [
+                {
+                    title: "Baby Panda Born at Zoo - First in 10 Years!",
+                    description: "A tiny baby panda was born at the city zoo, and visitors can now watch the cute cub play and learn to climb.",
+                    funFact: "Did you know? Baby pandas weigh only 3-5 ounces when they're born!",
+                    source: "Zoo News",
+                    category: "animals"
+                },
+                {
+                    title: "Lost Dog Returns Home After 3 Years",
+                    description: "A missing dog named Buddy was found 200 miles away from home and reunited with his family after 3 years.",
+                    funFact: "Did you know? Dogs can remember people for many years!",
+                    source: "Animal Rescue",
+                    category: "animals"
+                }
+            ],
+            space: [
+                {
+                    title: "NASA Discovers New Planet with Water",
+                    description: "Astronomers found a new planet far away that might have water, which could mean it could support life like Earth.",
+                    funFact: "Did you know? The new planet is 100 light-years away from Earth!",
+                    source: "NASA News",
+                    category: "space"
+                },
+                {
+                    title: "Kids Send Message to Space Station",
+                    description: "Students from a local school sent radio messages to astronauts on the International Space Station.",
+                    funFact: "Did you know? The space station travels around Earth every 90 minutes!",
+                    source: "Space Kids",
+                    category: "space"
+                }
+            ],
+            science: [
+                {
+                    title: "Kids Win Science Fair with Solar-Powered Car",
+                    description: "A team of 10-year-olds built a toy car that runs only on sunlight, winning first place at the national science fair.",
+                    funFact: "Did you know? Solar panels convert sunlight directly into electricity!",
+                    source: "Science Kids",
+                    category: "science"
+                },
+                {
+                    title: "New Dinosaur Fossil Discovered",
+                    description: "Scientists found a new type of dinosaur fossil that had feathers and could fly like a bird.",
+                    funFact: "Did you know? Some dinosaurs were more like birds than reptiles!",
+                    source: "Dino News",
+                    category: "science"
+                }
+            ],
+            sports: [
+                {
+                    title: "Local Soccer Team Wins Championship",
+                    description: "The under-12 soccer team from our town won the big championship game with a last-minute goal that made everyone cheer.",
+                    funFact: "Did you know? Soccer is the most popular sport in the world!",
+                    source: "Sports News",
+                    category: "sports"
+                },
+                {
+                    title: "Young Swimmer Breaks Record",
+                    description: "A 9-year-old swimmer broke the state record for the 50-meter freestyle race at the regional competition.",
+                    funFact: "Did you know? Swimming uses every muscle in your body!",
+                    source: "Swimming News",
+                    category: "sports"
+                }
+            ],
+            nature: [
+                {
+                    title: "New Forest Park Opens for Everyone",
+                    description: "The city opened a beautiful new forest park with hiking trails, picnic spots, and places to watch birds and butterflies.",
+                    funFact: "Did you know? Trees can communicate with each other through their roots!",
+                    source: "City News",
+                    category: "nature"
+                },
+                {
+                    title: "Rare Butterfly Species Found",
+                    description: "Scientists discovered a rare butterfly species that was thought to be extinct for 50 years.",
+                    funFact: "Did you know? Butterflies taste with their feet!",
+                    source: "Nature News",
+                    category: "nature"
+                }
+            ],
+            art: [
+                {
+                    title: "Kids Art Exhibition at City Museum",
+                    description: "Young artists from schools all over the city are showing their paintings and drawings at a special exhibition just for kids.",
+                    funFact: "Did you know? The human eye can distinguish about 10 million different colors!",
+                    source: "Art News",
+                    category: "art"
+                },
+                {
+                    title: "Young Musician Performs at Concert Hall",
+                    description: "A 12-year-old piano player performed with the city orchestra in front of hundreds of people.",
+                    funFact: "Did you know? Playing music can make you better at math!",
+                    source: "Music News",
+                    category: "art"
+                }
+            ],
+            food: [
+                {
+                    title: "Healthy Lunch Program Helps Kids Learn Better",
+                    description: "Schools started serving healthier lunches with more fruits and vegetables, and teachers say students are focusing better in class.",
+                    funFact: "Did you know? Eating carrots can help improve your vision!",
+                    source: "Health News",
+                    category: "food"
+                },
+                {
+                    title: "Kids Create New Ice Cream Flavor",
+                    description: "A group of children won a contest by creating a new ice cream flavor that tastes like birthday cake and sprinkles.",
+                    funFact: "Did you know? It takes about 50 licks to finish a single scoop of ice cream!",
+                    source: "Food News",
+                    category: "food"
+                }
+            ]
+        };
+
+        class KidsNewsApp {
+            constructor() {
+                this.currentCategory = 'all';
+                this.currentAge = 10;
+                this.categories = [
+                    { id: 'all', name: 'All News', icon: '📰', color: '#FF6B6B' },
+                    { id: 'animals', name: 'Animals', icon: '🦁', color: '#FF6B6B' },
+                    { id: 'space', name: 'Space', icon: '🚀', color: '#4ECDC4' },
+                    { id: 'technology', name: 'Technology', icon: '💻', color: '#45B7D1' },
+                    { id: 'sports', name: 'Sports', icon: '⚽', color: '#96CEB4' },
+                    { id: 'nature', name: 'Nature', icon: '🌳', color: '#88D8B0' },
+                    { id: 'science', name: 'Science', icon: '🔬', color: '#DDA0DD' },
+                    { id: 'art', name: 'Art & Music', icon: '🎨', color: '#FFB6C1' },
+                    { id: 'food', name: 'Food', icon: '🍎', color: '#FFA07A' }
+                ];
+                this.init();
+            }
+
+            init() {
+                this.renderCategories();
+                this.setupEventListeners();
+                this.loadNews();
+            }
+
+            renderCategories() {
+                const categoriesContainer = document.getElementById('categories');
+                categoriesContainer.innerHTML = '';
+
+                this.categories.forEach(category => {
+                    const button = document.createElement('button');
+                    button.className = 'category-btn';
+                    button.dataset.category = category.id;
+                    
+                    if (category.id === this.currentCategory) {
+                        button.classList.add('active');
+                    }
+                    
+                    button.style.background = category.color;
+                    button.style.color = '#fff';
+                    button.innerHTML = `
+                        <span>${category.icon}</span>
+                        <span>${category.name}</span>
+                    `;
+                    
+                    button.addEventListener('click', () => {
+                        this.selectCategory(category.id);
+                    });
+                    
+                    categoriesContainer.appendChild(button);
+                });
+            }
+
+            selectCategory(categoryId) {
+                this.currentCategory = categoryId;
+                
+                // Update active state
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.category === categoryId) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                this.loadNews();
+            }
+
+            setupEventListeners() {
+                const ageSelect = document.getElementById('age-select');
+                ageSelect.addEventListener('change', (e) => {
+                    this.currentAge = parseInt(e.target.value);
+                    this.loadNews();
+                });
+            }
+
+            loadNews() {
+                this.showLoading();
+                this.hideError();
+
+                // Simulate API call with timeout
+                setTimeout(() => {
+                    let newsData = [];
+                    
+                    if (this.currentCategory === 'all') {
+                        // Get news from all categories
+                        Object.keys(sampleNews).forEach(category => {
+                            newsData = newsData.concat(sampleNews[category]);
+                        });
+                    } else {
+                        newsData = sampleNews[this.currentCategory] || [];
+                    }
+                    
+                    this.newsArticles = newsData;
+                    this.renderNews();
+                    this.hideLoading();
+                }, 1000);
+            }
+
+            renderNews() {
+                const newsContainer = document.getElementById('news-container');
+                newsContainer.innerHTML = '';
+
+                if (this.newsArticles.length === 0) {
+                    newsContainer.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; color: #fff; padding: 40px;">
+                            <h2>No news found!</h2>
+                            <p>Try selecting a different category or check back later.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                this.newsArticles.forEach((article, index) => {
+                    const card = this.createNewsCard(article, index);
+                    newsContainer.appendChild(card);
+                });
+            }
+
+            createNewsCard(article, index) {
+                const card = document.createElement('div');
+                card.className = 'news-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                // Add entrance animation
+                card.style.animation = 'slideInUp 0.5s ease forwards';
+                card.style.opacity = '0';
+                
+                const categoryInfo = this.categories.find(cat => cat.id === article.category) || 
+                                    { icon: '📰', color: '#FF6B6B' };
+
+                card.innerHTML = `
+                    <div class="news-title">${this.escapeHtml(article.title)}</div>
+                    <div class="news-description">${this.escapeHtml(article.description)}</div>
+                    ${article.funFact ? `<div class="fun-fact">💡 ${this.escapeHtml(article.funFact)}</div>` : ''}
+                    <div class="news-meta">
+                        <span class="source">${categoryInfo.icon} ${this.escapeHtml(article.source)}</span>
+                        <span>Today</span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    this.openArticle(article);
+                });
+
+                return card;
+            }
+
+            openArticle(article) {
+                // Create a modal or navigate to article detail
+                this.showArticleModal(article);
+            }
+
+            showArticleModal(article) {
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0,0,0,0.8);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 1000;
+                    padding: 20px;
+                `;
+
+                const modalContent = document.createElement('div');
+                modalContent.style.cssText = `
+                    background: #fff;
+                    border-radius: 20px;
+                    padding: 30px;
+                    max-width: 600px;
+                    max-height: 80vh;
+                    overflow-y: auto;
+                    position: relative;
+                    animation: modalSlideIn 0.3s ease;
+                `;
+
+                modalContent.innerHTML = `
+                    <button style="
+                        position: absolute;
+                        top: 15px;
+                        right: 15px;
+                        background: #ff6b6b;
+                        color: #fff;
+                        border: none;
+                        border-radius: 50%;
+                        width: 40px;
+                        height: 40px;
+                        font-size: 20px;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    " onclick="this.closest('div').parentElement.remove()">×</button>
+                    
+                    <h2 style="color: #333; margin-bottom: 20px; font-size: 1.8rem;">${this.escapeHtml(article.title)}</h2>
+                    
+                    <div style="color: #666; line-height: 1.6; margin-bottom: 20px; font-size: 1.1rem;">${this.escapeHtml(article.description)}</div>
+                    
+                    ${article.funFact ? `<div style="background: linear-gradient(135deg, #FFE66D, #FF6B6B); color: #fff; padding: 15px; border-radius: 15px; font-weight: bold; margin-bottom: 20px;">💡 ${this.escapeHtml(article.funFact)}</div>` : ''}
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; color: #999; margin-bottom: 20px;">
+                        <span>📰 ${this.escapeHtml(article.source)}</span>
+                        <span>📅 Today</span>
+                    </div>
+                `;
+
+                modal.appendChild(modalContent);
+                document.body.appendChild(modal);
+
+                // Close modal on background click
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.remove();
+                    }
+                });
+            }
+
+            showLoading() {
+                document.getElementById('loading').style.display = 'block';
+                document.getElementById('news-container').style.display = 'none';
+            }
+
+            hideLoading() {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('news-container').style.display = 'grid';
+            }
+
+            showError() {
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('news-container').style.display = 'none';
+            }
+
+            hideError() {
+                document.getElementById('error').style.display = 'none';
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            @keyframes modalSlideIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.9);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new KidsNewsApp();
+        });
+    </script>
 </body>
 </html>

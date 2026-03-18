@@ -7,11 +7,57 @@ This guide will help you deploy the Kids News App to various platforms so everyo
 - Node.js 14+ and npm 6+
 - OpenAI API key
 - Git installed
-- Account on deployment platform (Heroku, Vercel, or Railway)
+- Account on deployment platform (Render, Heroku, Vercel, or Railway)
 
 ## 🌟 Deployment Options
 
-### Option 1: Heroku (Recommended for Beginners)
+### Option 1: Render (Recommended - Free & Easy)
+
+#### Step 1: Create Render Account
+- Go to [render.com](https://render.com)
+- Sign up with GitHub, GitLab, or email
+
+#### Step 2: Push to GitHub
+```bash
+# Create GitHub repository
+git remote add origin https://github.com/yourusername/kids-news-app.git
+git branch -M main
+git push -u origin main
+```
+
+#### Step 3: Connect to Render
+1. Go to Render Dashboard
+2. Click "New +" → "Web Service"
+3. Connect your GitHub repository
+4. Select "kids-news-app" repository
+
+#### Step 4: Configure Render Service
+- **Name**: kids-news-app
+- **Environment**: Node
+- **Build Command**: `npm run build`
+- **Start Command**: `npm start`
+- **Instance Type**: Free
+- **Region**: Choose nearest to your users
+
+#### Step 5: Set Environment Variables
+In Render Dashboard → Service → Environment:
+```
+NODE_ENV=production
+PORT=3000
+OPENAI_API_KEY=5fca8970-480e-4e85-9761-e26efc0c7ea6
+```
+
+#### Step 6: Deploy
+- Click "Create Web Service"
+- Render will automatically build and deploy
+- Your app will be live at: `https://kids-news-app.onrender.com`
+
+#### Step 7: Test Your App
+- Visit your live URL
+- Test all categories and features
+- Check that API is working
+
+### Option 2: Heroku (Alternative)
 
 #### Step 1: Install Heroku CLI
 ```bash
@@ -197,6 +243,28 @@ Add custom domain in Vercel dashboard → Domains
 
 ### Railway
 Add custom domain in Railway dashboard → Settings
+
+## 🎯 Render-Specific Features
+
+### Free Plan Benefits
+- **750 hours/month** of runtime
+- **Custom domain** support
+- **Auto-deploy** from GitHub
+- **SSL certificates** included
+- **Health checks** and monitoring
+
+### Render Dashboard Tips
+1. **Logs**: View real-time logs in dashboard
+2. **Metrics**: Monitor performance and usage
+3. **Environment**: Easy management of variables
+4. **Deployments**: Automatic GitHub integration
+5. **Custom Domain**: Add your domain in Settings
+
+### Troubleshooting on Render
+- **Build Failures**: Check package.json and Node version
+- **Runtime Errors**: Check logs in Render dashboard
+- **Environment Issues**: Verify all variables are set
+- **Health Check**: Ensure `/api/categories` is accessible
 
 ## 🔄 Continuous Deployment
 
